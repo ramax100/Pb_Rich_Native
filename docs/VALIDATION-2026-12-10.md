@@ -22,3 +22,15 @@ The updated APK `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk` adds all
 than hiding only its child layout.
 
 Updated APK SHA-256: `d9a658c821309d637bba5cc84b03d6c24cdc5785eca39089487939af99430ab8`.
+
+
+## Runtime verifier fix
+
+The first scroll build reused the Dalvik register holding the `ScrollView` as a
+`WindowManager.LayoutParams` integer before constructing `MenuService$2`. That
+can cause a verifier failure when the overlay service starts. The corrected APK
+constructs the listener before that register is reused.
+
+Corrected APK: `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`
+
+Corrected APK SHA-256: `7546369b1f369b41bdf85805088aa300bdcd0de20d38beb6dc8f754918719def`.

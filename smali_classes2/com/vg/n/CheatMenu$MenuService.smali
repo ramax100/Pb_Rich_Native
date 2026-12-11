@@ -513,6 +513,15 @@
     .line 133
     invoke-virtual {v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    # Capture the scroll container before v12 is reused for the WindowManager
+    # width register below. Passing the later integer value caused a runtime
+    # verifier failure when the touch listener was constructed.
+    new-instance v0, Lcom/vg/n/CheatMenu$MenuService$2;
+
+    invoke-direct {v0, v1, v12}, Lcom/vg/n/CheatMenu$MenuService$2;-><init>(Lcom/vg/n/CheatMenu$MenuService;Landroid/view/View;)V
+
+    invoke-virtual {v4, v0}, Landroid/widget/Button;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
+
     .line 135
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -571,13 +580,6 @@
     move-result v3
 
     iput v3, v0, Landroid/view/WindowManager$LayoutParams;->y:I
-
-    .line 149
-    new-instance v0, Lcom/vg/n/CheatMenu$MenuService$2;
-
-    invoke-direct {v0, v1, v12}, Lcom/vg/n/CheatMenu$MenuService$2;-><init>(Lcom/vg/n/CheatMenu$MenuService;Landroid/view/View;)V
-
-    invoke-virtual {v4, v0}, Landroid/widget/Button;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 
     .line 176
     iput-object v2, v1, Lcom/vg/n/CheatMenu$MenuService;->root:Landroid/view/View;
