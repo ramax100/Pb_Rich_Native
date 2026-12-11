@@ -14,10 +14,17 @@ feature-fix build.
 - `assets/norm/` and `assets/patch/`: XOR-encoded local JSON assets consumed
   by the Java patcher; the patcher decodes them with key `0x5a` before writing
   the app cache.
-- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: initial aligned and signed release artifact.
-- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk`: superseded scroll release.
-- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`: superseded verifier-fix release.
-- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`: current release; keeps the child panel visible and toggles the outer ScrollView.
+- `releases/`: Signed APK releases.
+  - `A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: initial aligned and signed release artifact.
+  - `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk`: superseded scroll release.
+  - `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`: superseded verifier-fix release.
+  - `A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`: superseded menu visibility fix release.
+  - `A1-with-Vanguard-menu-1.0.38-feature-fix-patched.apk`: **force close fix release** - comprehensive exception handling.
+- `docs/`: Documentation.
+  - `VALIDATION-2026-12-10.md`: Build and validation results.
+  - `FIX-FORCE-CLOSE-2026-12-11.md`: Details of the force close fix.
+  - `CHECK-LOG.md`: How to check application logs.
+  - `README-PATCH.md`: Patch notes and usage guide.
 
 ## Build and validation
 
@@ -32,30 +39,30 @@ apksigner sign --ks <local-keystore> --out feature-fix.apk feature-fix-aligned.a
 The checked-in release was validated with `unzip -t`, `zipalign -c`, and
 `apksigner verify` for v1, v2, and v3 signatures.
 
-Initial release SHA-256:
+### Force Close Fix (2026-12-11)
 
-```text
-65eda9b2dd6bbe6d89b51b2b8b585b8a14189950ad164c3c76fce9709601b5f9
-```
+This patch adds comprehensive exception handling in `App.onCreate()` to prevent
+application crash on startup. Each operation has its own try-catch block with
+logging to `menu.log`.
 
-Superseded scroll release SHA-256:
+**SHA-256**: `179ddf859be78c7c7182a66d1db85cf2b17e253ab33f2f209ac2f7933176f70f`
 
-```text
-d9a658c821309d637bba5cc84b03d6c24cdc5785eca39089487939af99430ab8
-```
+If the app still crashes after this patch:
 
-Superseded corrected scroll release SHA-256:
+1. Check `menu.log` in app's internal storage
+2. The log will show which operation failed and why
+3. For native crashes, use `adb logcat -b native` or GDB/LLDB
 
-```text
-7546369b1f369b41bdf85805088aa300bdcd0de20d38beb6dc8f754918719def
-```
+See `docs/FIX-FORCE-CLOSE-2026-12-11.md` and `docs/CHECK-LOG.md` for details.
 
-Current menu-visible release SHA-256:
+## Runtime device/logcat testing
 
-```text
-04e14706a05da6b2470b70676c696abaf5703b4072e8313a17f7fef9285e6247
-```
+Runtime device testing is required to verify the feature behavior. The
+previously confirmed working feature was wallhack; the remaining feature
+toggles are not claimed as runtime-proven by this repository.
 
-Runtime device/logcat testing is still required. The previously confirmed
-working feature was wallhack; the remaining feature toggles are not claimed
-as runtime-proven by this repository.
+For the force close fix, runtime testing should verify:
+
+- App starts without crashing
+- Error logs are written to `menu.log` if any step fails
+- Menu features are available in the overlay

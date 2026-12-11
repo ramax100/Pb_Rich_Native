@@ -230,6 +230,119 @@
     return-void
 .end method
 
+.method public static requestOnly(Landroid/content/Context;)V
+    .locals 4
+
+    # Request the overlay permission (if not yet granted) WITHOUT starting the
+    # overlay. The cheat menu itself is started later, only inside a match.
+    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_req1
+
+    return-void
+
+    :cond_req1
+    :try_start_req
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.settings.action.MANAGE_OVERLAY_PERMISSION"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v3, "package:"
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+
+    const/high16 v1, 0x10000000
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_end_req
+    .catchall {:try_start_req .. :try_end_req} :catchall_req
+
+    return-void
+
+    :catchall_req
+    move-exception v0
+
+    return-void
+.end method
+
+.method public static stopMenu(Landroid/content/Context;)V
+    .locals 2
+
+    # Hide the cheat menu overlay by stopping its service.
+    :try_start_stop
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/vg/n/CheatMenu$MenuService;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->stopService(Landroid/content/Intent;)Z
+    :try_end_stop
+    .catchall {:try_start_stop .. :try_end_stop} :catchall_stop
+
+    return-void
+
+    :catchall_stop
+    move-exception v0
+
+    return-void
+.end method
+
+.method public static startInGame(Landroid/content/Context;)V
+    .locals 2
+
+    # Start the cheat menu overlay regardless of process. Called from
+    # JogoActivity so the menu appears only inside a match. Requires the
+    # overlay grant (requested earlier from the launcher Activity).
+    :try_start_ig
+    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_ig
+
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/vg/n/CheatMenu$MenuService;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    :cond_ig
+    :try_end_ig
+    .catchall {:try_start_ig .. :try_end_ig} :catchall_ig
+
+    return-void
+
+    :catchall_ig
+    move-exception v0
+
+    return-void
+.end method
+
 .method public static requestAndStart(Landroid/content/Context;)V
     .locals 4
 
@@ -422,7 +535,7 @@
 
     invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    const/4 v7, 0x1
+    const/4 v7, 0x0
 
     invoke-interface {v0, v6, v7}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 

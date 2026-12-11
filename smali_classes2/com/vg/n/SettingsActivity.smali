@@ -199,7 +199,7 @@
 
     invoke-virtual {v8, v1}, Landroid/widget/CheckBox;->setTextColor(I)V
 
-    const/4 v1, 0x1
+    const/4 v1, 0x0
 
     invoke-interface {v4, v7, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
