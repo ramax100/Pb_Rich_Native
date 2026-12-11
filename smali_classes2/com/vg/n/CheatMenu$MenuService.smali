@@ -176,7 +176,8 @@
     invoke-virtual {v7, v10, v10, v10, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 101
-    invoke-virtual {v7, v9}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    # Visibility is controlled by the outer ScrollView. Keeping the child
+    # visible is required when the wrapper is opened by the PB button.
 
     .line 103
     new-instance v10, Landroid/widget/TextView;

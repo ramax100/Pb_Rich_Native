@@ -16,7 +16,8 @@ feature-fix build.
   the app cache.
 - `releases/A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: initial aligned and signed release artifact.
 - `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk`: superseded scroll release.
-- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`: corrected scroll release; constructs the touch listener before reusing the Dalvik register that held the ScrollView.
+- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`: superseded verifier-fix release.
+- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`: current release; keeps the child panel visible and toggles the outer ScrollView.
 
 ## Build and validation
 
@@ -43,10 +44,16 @@ Superseded scroll release SHA-256:
 d9a658c821309d637bba5cc84b03d6c24cdc5785eca39089487939af99430ab8
 ```
 
-Corrected scroll release SHA-256:
+Superseded corrected scroll release SHA-256:
 
 ```text
 7546369b1f369b41bdf85805088aa300bdcd0de20d38beb6dc8f754918719def
+```
+
+Current menu-visible release SHA-256:
+
+```text
+04e14706a05da6b2470b70676c696abaf5703b4072e8313a17f7fef9285e6247
 ```
 
 Runtime device/logcat testing is still required. The previously confirmed

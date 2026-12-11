@@ -34,3 +34,15 @@ constructs the listener before that register is reused.
 Corrected APK: `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`
 
 Corrected APK SHA-256: `7546369b1f369b41bdf85805088aa300bdcd0de20d38beb6dc8f754918719def`.
+
+
+## Menu visibility fix
+
+The verifier-fixed build still hid the inner LinearLayout while toggling only
+the outer ScrollView. The current build removes that child `GONE` state: the
+outer ScrollView starts hidden, and tapping PB makes both the container and its
+18-feature panel visible.
+
+Current APK: `A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`
+
+Current APK SHA-256: `04e14706a05da6b2470b70676c696abaf5703b4072e8313a17f7fef9285e6247`.
