@@ -26,7 +26,7 @@
 
 .field ty0:F
 
-.field final synthetic val$panel:Landroid/widget/LinearLayout;
+.field final synthetic val$panel:Landroid/view/View;
 
 .field x0:I
 
@@ -34,7 +34,7 @@
 
 
 # direct methods
-.method constructor <init>(Lcom/vg/n/CheatMenu$MenuService;Landroid/widget/LinearLayout;)V
+.method constructor <init>(Lcom/vg/n/CheatMenu$MenuService;Landroid/view/View;)V
     .locals 0
     .annotation system Ldalvik/annotation/MethodParameters;
         accessFlags = {
@@ -54,7 +54,7 @@
     .end annotation
 
     .line 149
-    iput-object p2, p0, Lcom/vg/n/CheatMenu$MenuService$2;->val$panel:Landroid/widget/LinearLayout;
+    iput-object p2, p0, Lcom/vg/n/CheatMenu$MenuService$2;->val$panel:Landroid/view/View;
 
     iput-object p1, p0, Lcom/vg/n/CheatMenu$MenuService$2;->this$0:Lcom/vg/n/CheatMenu$MenuService;
 
@@ -214,9 +214,9 @@
     if-nez p1, :cond_6
 
     .line 167
-    iget-object p1, p0, Lcom/vg/n/CheatMenu$MenuService$2;->val$panel:Landroid/widget/LinearLayout;
+    iget-object p1, p0, Lcom/vg/n/CheatMenu$MenuService$2;->val$panel:Landroid/view/View;
 
-    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getVisibility()I
+    invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
 
     move-result p2
 
@@ -230,7 +230,7 @@
     const/16 v0, 0x8
 
     :goto_0
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
     .line 168
     :try_start_1

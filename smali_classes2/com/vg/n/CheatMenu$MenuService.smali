@@ -200,7 +200,7 @@
     invoke-virtual {v7, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 109
-    const/16 v9, 0x9
+    const/16 v9, 0x12
 
     new-array v5, v9, [[Ljava/lang/String;
 
@@ -306,6 +306,114 @@
 
     aput-object v8, v5, v11
 
+    const-string v8, "speed"
+
+    const-string v11, "Speed Hack"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0x9
+
+    aput-object v8, v5, v10
+
+    const-string v8, "noswitch"
+
+    const-string v11, "No Switch Delay"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0xa
+
+    aput-object v8, v5, v10
+
+    const-string v8, "nodrop"
+
+    const-string v11, "No Bullet Drop"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0xb
+
+    aput-object v8, v5, v10
+
+    const-string v8, "infrange"
+
+    const-string v11, "Infinite Range"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0xc
+
+    aput-object v8, v5, v10
+
+    const-string v8, "autofire_all"
+
+    const-string v11, "Auto All Weapons"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0xd
+
+    aput-object v8, v5, v10
+
+    const-string v8, "rate"
+
+    const-string v11, "Extreme Fire Rate"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0xe
+
+    aput-object v8, v5, v10
+
+    const-string v8, "jump"
+
+    const-string v11, "High Jump"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0xf
+
+    aput-object v8, v5, v10
+
+    const-string v8, "zoom"
+
+    const-string v11, "Fast Zoom"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0x10
+
+    aput-object v8, v5, v10
+
+    const-string v8, "speed2"
+
+    const-string v11, "Speed Boost"
+
+    filled-new-array {v8, v11}, [Ljava/lang/String;
+
+    move-result-object v8
+
+    const/16 v10, 0x11
+
+    aput-object v8, v5, v10
+
     .line 114
     const-string v8, "pbcheat"
 
@@ -366,10 +474,44 @@
 
     .line 132
     :cond_0
+    # Keep the full feature list in a bounded ScrollView. The old build added
+    # the panel directly to the overlay, so Android clipped the lower rows.
+    new-instance v12, Landroid/widget/ScrollView;
+
+    invoke-direct {v12, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
+
+    const/4 v13, 0x1
+
+    invoke-virtual {v12, v13}, Landroid/widget/ScrollView;->setFillViewport(Z)V
+
+    const/16 v13, 0xf0
+
+    invoke-direct {v1, v13}, Lcom/vg/n/CheatMenu$MenuService;->dp(I)I
+
+    move-result v13
+
+    const/16 v14, 0x1a4
+
+    invoke-direct {v1, v14}, Lcom/vg/n/CheatMenu$MenuService;->dp(I)I
+
+    move-result v14
+
+    new-instance v15, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v15, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v12, v15}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    const/16 v13, 0x8
+
+    invoke-virtual {v12, v13}, Landroid/view/View;->setVisibility(I)V
+
+    invoke-virtual {v12, v7}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 133
-    invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 135
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -433,7 +575,7 @@
     .line 149
     new-instance v0, Lcom/vg/n/CheatMenu$MenuService$2;
 
-    invoke-direct {v0, v1, v7}, Lcom/vg/n/CheatMenu$MenuService$2;-><init>(Lcom/vg/n/CheatMenu$MenuService;Landroid/widget/LinearLayout;)V
+    invoke-direct {v0, v1, v12}, Lcom/vg/n/CheatMenu$MenuService$2;-><init>(Lcom/vg/n/CheatMenu$MenuService;Landroid/view/View;)V
 
     invoke-virtual {v4, v0}, Landroid/widget/Button;->setOnTouchListener(Landroid/view/View$OnTouchListener;)V
 

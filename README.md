@@ -14,8 +14,8 @@ feature-fix build.
 - `assets/norm/` and `assets/patch/`: XOR-encoded local JSON assets consumed
   by the Java patcher; the patcher decodes them with key `0x5a` before writing
   the app cache.
-- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: aligned and signed
-  release artifact.
+- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: initial aligned and signed release artifact.
+- `releases/A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk`: updated release with all 18 menu toggles and a scrollable overlay panel.
 
 ## Build and validation
 
@@ -30,10 +30,16 @@ apksigner sign --ks <local-keystore> --out feature-fix.apk feature-fix-aligned.a
 The checked-in release was validated with `unzip -t`, `zipalign -c`, and
 `apksigner verify` for v1, v2, and v3 signatures.
 
-Release SHA-256:
+Initial release SHA-256:
 
 ```text
 65eda9b2dd6bbe6d89b51b2b8b585b8a14189950ad164c3c76fce9709601b5f9
+```
+
+Updated scroll release SHA-256:
+
+```text
+d9a658c821309d637bba5cc84b03d6c24cdc5785eca39089487939af99430ab8
 ```
 
 Runtime device/logcat testing is still required. The previously confirmed
