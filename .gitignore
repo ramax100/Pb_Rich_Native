@@ -1,0 +1,13 @@
+# Apktool/build output and local validation artifacts
+build/
+*.idsig
+*-unsigned.apk
+*-aligned.apk
+*.log
+
+# Local signing material and credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env

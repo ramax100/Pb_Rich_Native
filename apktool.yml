@@ -1,0 +1,25 @@
+version: 2.9.3
+apkFileName: A1.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 21
+  targetSdkVersion: 35
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 20261069
+  versionName: 1.0.38
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- resources.arsc
+- png
+- lib/arm64-v8a/libpbmod.so
+- lib/arm64-v8a/libpbnativo.so
+- lib/armeabi-v7a/libpbnativo.so
