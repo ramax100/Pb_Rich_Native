@@ -594,6 +594,132 @@
 
     invoke-static {p0, v3, v1}, Lapp/pbmobile/nativo/PbSelfPatch;->copyAsset(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;)V
 
+    # Mirror the patched JSON into files/pbpatch/ (a dir the game downloader
+    # never touches). The native pbmod2 hook redirects the engine's asset
+    # opens to this dir, so the patches survive the server re-download.
+    invoke-static {p0, v1}, Lapp/pbmobile/nativo/PbSelfPatch;->mirrorToPatchDir(Landroid/content/Context;Ljava/io/File;)V
+
+    return-void
+.end method
+
+.method private static mirrorToPatchDir(Landroid/content/Context;Ljava/io/File;)V
+    .locals 9
+
+    :try_start_m
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/io/File;
+
+    const-string v2, "pbpatch"
+
+    invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
+
+    const/4 v0, 0x5
+
+    new-array v2, v0, [Ljava/lang/String;
+
+    const/4 v0, 0x0
+
+    const-string v3, "st__static_game_weapons.json"
+
+    aput-object v3, v2, v0
+
+    const/4 v0, 0x1
+
+    const-string v3, "st__static_game_charas.json"
+
+    aput-object v3, v2, v0
+
+    const/4 v0, 0x2
+
+    const-string v3, "st__static_game_recoil_extra.json"
+
+    aput-object v3, v2, v0
+
+    const/4 v0, 0x3
+
+    const-string v3, "st__static_game_fx_effects.json"
+
+    aput-object v3, v2, v0
+
+    const/4 v0, 0x4
+
+    const-string v3, "st__static_game_weapon_anims.json"
+
+    aput-object v3, v2, v0
+
+    array-length v3, v2
+
+    const/4 v0, 0x0
+
+    :goto_m0
+    if-ge v0, v3, :cond_m2
+
+    aget-object v4, v2, v0
+
+    new-instance v5, Ljava/io/File;
+
+    invoke-direct {v5, p1, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    invoke-virtual {v5}, Ljava/io/File;->isFile()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_m1
+
+    new-instance v6, Ljava/io/File;
+
+    invoke-direct {v6, v1, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v7, Ljava/io/FileInputStream;
+
+    invoke-direct {v7, v5}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    new-instance v8, Ljava/io/FileOutputStream;
+
+    invoke-direct {v8, v6}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    const/16 v4, 0x2000
+
+    new-array v4, v4, [B
+
+    :goto_m1
+    invoke-virtual {v7, v4}, Ljava/io/FileInputStream;->read([B)I
+
+    move-result v5
+
+    if-lez v5, :cond_m0
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v8, v4, v6, v5}, Ljava/io/FileOutputStream;->write([BII)V
+
+    goto :goto_m1
+
+    :cond_m0
+    invoke-virtual {v8}, Ljava/io/FileOutputStream;->close()V
+
+    invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
+
+    :cond_m1
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_m0
+
+    :cond_m2
+    :try_end_m
+    .catch Ljava/lang/Throwable; {:try_start_m .. :try_end_m} :catch_m
+
+    goto :goto_mdone
+
+    :catch_m
+    move-exception v0
+
+    :goto_mdone
     return-void
 .end method
 

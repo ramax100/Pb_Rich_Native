@@ -453,7 +453,7 @@
     .line 120
     aget-object v14, v12, v6
 
-    invoke-interface {v8, v14, v3}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    invoke-interface {v8, v14, v6}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result v14
 

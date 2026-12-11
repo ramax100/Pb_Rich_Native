@@ -46,3 +46,27 @@ outer ScrollView starts hidden, and tapping PB makes both the container and its
 Current APK: `A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`
 
 Current APK SHA-256: `04e14706a05da6b2470b70676c696abaf5703b4072e8313a17f7fef9285e6247`.
+
+
+## Force close fix — 2026-12-11
+
+Aplikasi mengalami force close saat dibuka karena exception yang tidak tertangkap
+di `App.onCreate()`. Patch ini menambahkan comprehensive exception handling di
+setiap step dari `onCreate()` untuk mencegah crash.
+
+- Added try-catch untuk `super.onCreate()`
+- Added try-catch untuk `CheatMenu.writeCfg()` dan `PbSelfPatch.apply()`
+- Added try-catch untuk `System.loadLibrary("pbmod")` (catch `UnsatisfiedLinkError` dan `Exception`)
+- Added try-catch untuk `Dominios.init()`
+- Added try-catch untuk `FirebaseApp.initializeApp()`
+
+Setiap exception dicatat ke log file `menu.log` untuk debugging lebih lanjut.
+
+Patched APK: `A1-with-Vanguard-menu-1.0.38-feature-fix-patched.apk`
+
+Patched APK SHA-256: `179ddf859be78c7c7182a66d1db85cf2b17e253ab33f2f209ac2f7933176f70f`
+
+Dokumentasi lengkap:
+- `docs/FIX-FORCE-CLOSE-2026-12-11.md` - Details of the fix
+- `docs/CHECK-LOG.md` - How to check logs
+- `docs/README-PATCH.md` - Patch notes and usage guide

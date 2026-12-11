@@ -2089,10 +2089,11 @@
     .line 101
     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
 
-    # Request overlay permission from the launcher Activity. Protect the host
-    # from an optional overlay/class-verification failure at boot.
+    # Only ask for the overlay permission here (needed so the in-match menu
+    # can show later). Do NOT start the overlay in the lobby: the cheat menu
+    # must appear only inside a match (see JogoActivity.onCreate).
     :try_start_menu_boot
-    invoke-static {p0}, Lcom/vg/n/CheatMenu;->requestAndStart(Landroid/content/Context;)V
+    invoke-static {p0}, Lcom/vg/n/CheatMenu;->requestOnly(Landroid/content/Context;)V
     :try_end_menu_boot
     .catchall {:try_start_menu_boot .. :try_end_menu_boot} :catchall_menu_boot
 
@@ -2394,11 +2395,10 @@
     invoke-virtual {p0}, Lapp/pbmobile/nativo/MainActivity;->relata()V
 
     :cond_2
-    # Returning from Settings reaches onResume. This checks the grant but does
-    # not reopen Settings when the user declined it. Protect the host if the
-    # optional overlay service cannot be verified on this Android build.
+    # Back in the lobby (launcher Activity resumed): make sure the cheat menu
+    # overlay is NOT showing. It should appear only inside a match.
     :try_start_menu_resume
-    invoke-static {p0}, Lcom/vg/n/CheatMenu;->startIfAllowed(Landroid/content/Context;)V
+    invoke-static {p0}, Lcom/vg/n/CheatMenu;->stopMenu(Landroid/content/Context;)V
     :try_end_menu_resume
     .catchall {:try_start_menu_resume .. :try_end_menu_resume} :catchall_menu_resume
 

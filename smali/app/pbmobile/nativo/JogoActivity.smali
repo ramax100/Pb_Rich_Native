@@ -267,11 +267,29 @@
     return-void
 .end method
 
+.method static native pbmod2Rehook()V
+.end method
+
 .method protected onCreate(Landroid/os/Bundle;)V
     .locals 1
 
     .line 14
     invoke-super {p0, p1}, Landroid/app/NativeActivity;->onCreate(Landroid/os/Bundle;)V
+
+    # NativeActivity.onCreate loaded libpbnativo above. Re-run the pbmod2
+    # file-redirect hook now so it patches the freshly loaded engine's GOT,
+    # making the 17 JSON-based cheats take effect like the native wallhack.
+    :try_start_rehook
+    invoke-static {}, Lapp/pbmobile/nativo/JogoActivity;->pbmod2Rehook()V
+    :try_end_rehook
+    .catch Ljava/lang/Throwable; {:try_start_rehook .. :try_end_rehook} :catch_rehook
+
+    goto :after_rehook
+
+    :catch_rehook
+    move-exception v0
+
+    :after_rehook
 
     .line 15
     invoke-virtual {p0}, Lapp/pbmobile/nativo/JogoActivity;->getWindow()Landroid/view/Window;
@@ -305,6 +323,39 @@
     .line 18
     :cond_0
     invoke-virtual {p0}, Lapp/pbmobile/nativo/JogoActivity;->imersivo()V
+
+    # Show the cheat menu overlay only now that we are inside a match. The
+    # MenuService runs in this same :jogo process so it layers above the game.
+    :try_start_menu
+    invoke-static {p0}, Lcom/vg/n/CheatMenu;->startInGame(Landroid/content/Context;)V
+    :try_end_menu
+    .catch Ljava/lang/Throwable; {:try_start_menu .. :try_end_menu} :catch_menu
+
+    goto :after_menu
+
+    :catch_menu
+    move-exception v0
+
+    :after_menu
+    return-void
+.end method
+
+.method protected onDestroy()V
+    .locals 1
+
+    # Leaving the match: hide the cheat menu overlay again.
+    :try_start_md
+    invoke-static {p0}, Lcom/vg/n/CheatMenu;->stopMenu(Landroid/content/Context;)V
+    :try_end_md
+    .catch Ljava/lang/Throwable; {:try_start_md .. :try_end_md} :catch_md
+
+    goto :after_md
+
+    :catch_md
+    move-exception v0
+
+    :after_md
+    invoke-super {p0}, Landroid/app/NativeActivity;->onDestroy()V
 
     return-void
 .end method
