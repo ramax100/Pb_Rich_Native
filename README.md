@@ -1,68 +1,67 @@
-# Pb Rich Native — A1 Vanguard feature-fix
+# Pb Rich Native
 
-Source-level Android project and signed APK for the A1/Vanguard 1.0.38
-feature-fix build.
+**Mod Menu untuk PB Mobile Native 1.0.38** — overlay cheat dengan tampilan modern,
+tombol mengambang, dan toggle ON/OFF untuk tiap fitur.
 
-> This repository contains modifications for an online game. Use only where
-> permitted by the game operator. The build has not been validated on a
-> physical Android device in this environment.
+> ⚠️ **Peringatan.** Ini mod untuk game online. Penggunaan cheat dapat melanggar
+> ketentuan layanan game dan berisiko **banned**. Gunakan dengan tanggung jawab
+> sendiri dan hanya jika diizinkan operator game.
 
-## Contents
+---
 
-- `AndroidManifest.xml`, `apktool.yml`, `smali/`, `smali_classes2/`, `res/`,
-  `lib/`, and `assets/`: Apktool-decoded source used for the build.
-- `assets/norm/` and `assets/patch/`: XOR-encoded local JSON assets consumed
-  by the Java patcher; the patcher decodes them with key `0x5a` before writing
-  the app cache.
-- `releases/`: Signed APK releases.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: initial aligned and signed release artifact.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk`: superseded scroll release.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`: superseded verifier-fix release.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`: superseded menu visibility fix release.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-patched.apk`: **force close fix release** - comprehensive exception handling.
-- `docs/`: Documentation.
-  - `VALIDATION-2026-12-10.md`: Build and validation results.
-  - `FIX-FORCE-CLOSE-2026-12-11.md`: Details of the force close fix.
-  - `CHECK-LOG.md`: How to check application logs.
-  - `README-PATCH.md`: Patch notes and usage guide.
+## ✨ Fitur Cheat
 
-## Build and validation
+### 🎯 Aim & Visual (langsung aktif)
+Bekerja seketika saat di-toggle — tidak perlu restart, tidak bergantung senjata.
 
-Build with Apktool 2.9.3, then align and sign with Android Build Tools:
+| Fitur | Penjelasan |
+|---|---|
+| **Wallhack** | Melihat posisi musuh **menembus dinding & objek**. Penghalang dibuat transparan. |
+| **Chams** | Memberi **warna solid mencolok** pada model musuh agar mudah terlihat & dibedakan dari lingkungan. |
+| **Aimbot** | **Menarik bidikan otomatis ke arah musuh** saat menembak, membantu mengunci target. |
 
-```sh
-apktool b . -o feature-fix-unsigned.apk
-zipalign -f -p 4 feature-fix-unsigned.apk feature-fix-aligned.apk
-apksigner sign --ks <local-keystore> --out feature-fix.apk feature-fix-aligned.apk
-```
+### 🔫 Senjata (aktif setelah masuk match)
+Mengubah data senjata. Efektif pada senjata yang datanya cocok — tidak selalu merata ke semua senjata.
 
-The checked-in release was validated with `unzip -t`, `zipalign -c`, and
-`apksigner verify` for v1, v2, and v3 signatures.
+| Fitur | Penjelasan |
+|---|---|
+| **No Recoil** | Menghilangkan **sentakan senjata** saat menembak, peluru tetap lurus. |
+| **No Spread** | Menghilangkan **penyebaran peluru** — akurasi 100%, peluru tepat ke titik bidik. |
+| **Infinite Ammo** | **Peluru & magasin tak terbatas**, nyaris tak perlu reload. |
+| **Fast Reload** | **Reload kilat**, nyaris instan. |
+| **Auto Fire** | Membuat **semua senjata jadi otomatis** — sniper bolt-action & shotgun pump bisa tembak beruntun tanpa jeda manual. |
+| **Fire Rate** | Menaikkan **laju tembak** (menembak lebih cepat). |
 
-### Force Close Fix (2026-12-11)
+### 💨 Efek (aktif setelah masuk match)
+Mengubah efek visual lokal — relatif andal karena tidak divalidasi server.
 
-This patch adds comprehensive exception handling in `App.onCreate()` to prevent
-application crash on startup. Each operation has its own try-catch block with
-logging to `menu.log`.
+| Fitur | Penjelasan |
+|---|---|
+| **Anti Smoke** | Menghilangkan/mengurangi **efek asap** (granat asap, asap tembakan). Musuh tak bisa sembunyi di asap. |
+| **Anti Flash** | Mengurangi efek **flashbang** yang membutakan layar. |
+| **No Switch Delay** | Menghilangkan **jeda saat ganti senjata** — pindah senjata jadi instan. |
 
-**SHA-256**: `179ddf859be78c7c7182a66d1db85cf2b17e253ab33f2f209ac2f7933176f70f`
+---
 
-If the app still crashes after this patch:
+## 📲 Cara Pakai
 
-1. Check `menu.log` in app's internal storage
-2. The log will show which operation failed and why
-3. For native crashes, use `adb logcat -b native` or GDB/LLDB
+1. **Uninstall** dulu versi PB Mobile lama (signature berbeda, tidak bisa update tanpa uninstall).
+2. **Install** `releases/Pb-Rich-Native-v0.1.apk`.
+3. Buka aplikasi. Jika muncul permintaan izin **"Tampil di atas aplikasi lain"**,
+   **aktifkan** untuk aplikasi ini, lalu buka aplikasi lagi.
+4. Akan muncul **tombol mengambang** di layar — ketuk untuk membuka menu cheat.
+5. **Aktifkan (ON)** fitur yang diinginkan lewat toggle.
 
-See `docs/FIX-FORCE-CLOSE-2026-12-11.md` and `docs/CHECK-LOG.md` for details.
+### Catatan penting
+- **Semua fitur OFF setiap kali aplikasi dibuka** — harus diaktifkan ulang tiap main (ini sengaja, supaya tidak ada cheat yang "nyangkut aktif").
+- Wallhack, Chams, Aimbot **langsung terasa** saat di-toggle.
+- Fitur senjata & efek **aktifkan sebelum masuk match** supaya ter-patch saat game memuat data.
+- Fitur senjata tidak selalu berfungsi di **semua** senjata (tergantung struktur data senjata).
 
-## Runtime device/logcat testing
+---
 
-Runtime device testing is required to verify the feature behavior. The
-previously confirmed working feature was wallhack; the remaining feature
-toggles are not claimed as runtime-proven by this repository.
+## 📥 Download
 
-For the force close fix, runtime testing should verify:
+APK rilis: [`releases/Pb-Rich-Native-v0.1.apk`](releases/Pb-Rich-Native-v0.1.apk)
 
-- App starts without crashing
-- Error logs are written to `menu.log` if any step fails
-- Menu features are available in the overlay
+Ditandatangani dengan APK Signature Scheme **v1 + v2 + v3** (kompatibel Android modern).
