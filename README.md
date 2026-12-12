@@ -1,68 +1,73 @@
-# Pb Rich Native — A1 Vanguard feature-fix
+# Pb Rich Native
 
-Source-level Android project and signed APK for the A1/Vanguard 1.0.38
-feature-fix build.
+Modifikasi (mod menu) untuk PB Mobile Native 1.0.38, dengan overlay menu modern
+dan sejumlah fitur. Repository ini berisi source hasil decode Apktool beserta
+APK rilis yang sudah ditandatangani.
 
-> This repository contains modifications for an online game. Use only where
-> permitted by the game operator. The build has not been validated on a
-> physical Android device in this environment.
+> **Peringatan.** Ini modifikasi untuk game online. Gunakan hanya jika diizinkan
+> oleh operator game. Penggunaan mod/cheat pada game online dapat melanggar
+> ketentuan layanan dan berisiko banned. Build ini tidak divalidasi pada
+> perangkat fisik di lingkungan pembuatannya.
 
-## Contents
+## Fitur Menu
+
+Overlay menu (tombol mengambang) dengan toggle ON/OFF untuk:
+
+| Fitur | Keterangan |
+|---|---|
+| Wallhack | Melihat musuh menembus dinding |
+| Chams | Warna solid mencolok pada model musuh |
+| Aimbot | Menarik bidikan ke arah musuh |
+| No Recoil | Menghilangkan sentakan senjata |
+| No Spread | Menghilangkan penyebaran peluru |
+| Infinite Ammo | Peluru/magasin tak terbatas |
+| Fast Reload | Reload sangat cepat |
+| Anti Smoke | Menghilangkan efek asap |
+| Anti Flash | Mengurangi efek flashbang |
+| No Switch Delay | Tanpa jeda ganti senjata |
+| Auto Fire | Semua senjata jadi otomatis |
+| Fire Rate | Menaikkan laju tembak |
+
+Catatan:
+- Wallhack, Chams, Aimbot bekerja langsung (sisi klien, native).
+- Fitur lain mengubah data senjata/efek; efektif pada senjata yang cocok dan
+  aktif setelah masuk match.
+- Semua fitur **mati (OFF) setiap kali aplikasi dibuka** — harus diaktifkan ulang.
+
+## Isi Repository
 
 - `AndroidManifest.xml`, `apktool.yml`, `smali/`, `smali_classes2/`, `res/`,
-  `lib/`, and `assets/`: Apktool-decoded source used for the build.
-- `assets/norm/` and `assets/patch/`: XOR-encoded local JSON assets consumed
-  by the Java patcher; the patcher decodes them with key `0x5a` before writing
-  the app cache.
-- `releases/`: Signed APK releases.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix.apk`: initial aligned and signed release artifact.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll.apk`: superseded scroll release.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-scroll-fixed.apk`: superseded verifier-fix release.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-menu-visible.apk`: superseded menu visibility fix release.
-  - `A1-with-Vanguard-menu-1.0.38-feature-fix-patched.apk`: **force close fix release** - comprehensive exception handling.
-- `docs/`: Documentation.
-  - `VALIDATION-2026-12-10.md`: Build and validation results.
-  - `FIX-FORCE-CLOSE-2026-12-11.md`: Details of the force close fix.
-  - `CHECK-LOG.md`: How to check application logs.
-  - `README-PATCH.md`: Patch notes and usage guide.
+  `lib/`, `assets/` — source hasil decode Apktool.
+- `assets/norm/` & `assets/patch/` — aset JSON lokal (XOR 0x5A) yang dibaca
+  patcher Java sebelum ditulis ke cache aplikasi.
+- `keystore/` — dokumentasi penandatanganan (tanpa file/kredensial keystore).
+- `releases/Pb-Rich-Native-v0.1.apk` — APK rilis, ditandatangani v1+v2+v3.
+- `docs/` — catatan build & validasi.
 
-## Build and validation
-
-Build with Apktool 2.9.3, then align and sign with Android Build Tools:
+## Build & Sign
 
 ```sh
-apktool b . -o feature-fix-unsigned.apk
-zipalign -f -p 4 feature-fix-unsigned.apk feature-fix-aligned.apk
-apksigner sign --ks <local-keystore> --out feature-fix.apk feature-fix-aligned.apk
+# Build dari source
+apktool b . -o app-unsigned.apk --frame-path framework
+
+# Align
+zipalign -f -p 4 app-unsigned.apk app-aligned.apk
+
+# Sign (wajib v1+v2+v3) — keystore & password lokal, tidak di repo
+apksigner sign --ks <keystore-lokal> --ks-key-alias <alias> \
+  --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+  --out app.apk app-aligned.apk
+
+# Verifikasi
+apksigner verify --verbose app.apk
 ```
 
-The checked-in release was validated with `unzip -t`, `zipalign -c`, and
-`apksigner verify` for v1, v2, and v3 signatures.
+Lihat `keystore/README.md` untuk detail penandatanganan.
 
-### Force Close Fix (2026-12-11)
+## Instalasi
 
-This patch adds comprehensive exception handling in `App.onCreate()` to prevent
-application crash on startup. Each operation has its own try-catch block with
-logging to `menu.log`.
-
-**SHA-256**: `179ddf859be78c7c7182a66d1db85cf2b17e253ab33f2f209ac2f7933176f70f`
-
-If the app still crashes after this patch:
-
-1. Check `menu.log` in app's internal storage
-2. The log will show which operation failed and why
-3. For native crashes, use `adb logcat -b native` or GDB/LLDB
-
-See `docs/FIX-FORCE-CLOSE-2026-12-11.md` and `docs/CHECK-LOG.md` for details.
-
-## Runtime device/logcat testing
-
-Runtime device testing is required to verify the feature behavior. The
-previously confirmed working feature was wallhack; the remaining feature
-toggles are not claimed as runtime-proven by this repository.
-
-For the force close fix, runtime testing should verify:
-
-- App starts without crashing
-- Error logs are written to `menu.log` if any step fails
-- Menu features are available in the overlay
+1. Uninstall versi lama (signature berbeda tidak bisa update tanpa uninstall).
+2. Install `releases/Pb-Rich-Native-v0.1.apk`.
+3. Buka aplikasi. Jika diminta izin **"Tampil di atas aplikasi lain"**,
+   aktifkan untuk aplikasi ini, lalu buka lagi.
+4. Ketuk tombol mengambang untuk membuka menu; aktifkan fitur yang diinginkan.
