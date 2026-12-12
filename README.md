@@ -1,73 +1,67 @@
 # Pb Rich Native
 
-Modifikasi (mod menu) untuk PB Mobile Native 1.0.38, dengan overlay menu modern
-dan sejumlah fitur. Repository ini berisi source hasil decode Apktool beserta
-APK rilis yang sudah ditandatangani.
+**Mod Menu untuk PB Mobile Native 1.0.38** — overlay cheat dengan tampilan modern,
+tombol mengambang, dan toggle ON/OFF untuk tiap fitur.
 
-> **Peringatan.** Ini modifikasi untuk game online. Gunakan hanya jika diizinkan
-> oleh operator game. Penggunaan mod/cheat pada game online dapat melanggar
-> ketentuan layanan dan berisiko banned. Build ini tidak divalidasi pada
-> perangkat fisik di lingkungan pembuatannya.
+> ⚠️ **Peringatan.** Ini mod untuk game online. Penggunaan cheat dapat melanggar
+> ketentuan layanan game dan berisiko **banned**. Gunakan dengan tanggung jawab
+> sendiri dan hanya jika diizinkan operator game.
 
-## Fitur Menu
+---
 
-Overlay menu (tombol mengambang) dengan toggle ON/OFF untuk:
+## ✨ Fitur Cheat
 
-| Fitur | Keterangan |
+### 🎯 Aim & Visual (langsung aktif)
+Bekerja seketika saat di-toggle — tidak perlu restart, tidak bergantung senjata.
+
+| Fitur | Penjelasan |
 |---|---|
-| Wallhack | Melihat musuh menembus dinding |
-| Chams | Warna solid mencolok pada model musuh |
-| Aimbot | Menarik bidikan ke arah musuh |
-| No Recoil | Menghilangkan sentakan senjata |
-| No Spread | Menghilangkan penyebaran peluru |
-| Infinite Ammo | Peluru/magasin tak terbatas |
-| Fast Reload | Reload sangat cepat |
-| Anti Smoke | Menghilangkan efek asap |
-| Anti Flash | Mengurangi efek flashbang |
-| No Switch Delay | Tanpa jeda ganti senjata |
-| Auto Fire | Semua senjata jadi otomatis |
-| Fire Rate | Menaikkan laju tembak |
+| **Wallhack** | Melihat posisi musuh **menembus dinding & objek**. Penghalang dibuat transparan. |
+| **Chams** | Memberi **warna solid mencolok** pada model musuh agar mudah terlihat & dibedakan dari lingkungan. |
+| **Aimbot** | **Menarik bidikan otomatis ke arah musuh** saat menembak, membantu mengunci target. |
 
-Catatan:
-- Wallhack, Chams, Aimbot bekerja langsung (sisi klien, native).
-- Fitur lain mengubah data senjata/efek; efektif pada senjata yang cocok dan
-  aktif setelah masuk match.
-- Semua fitur **mati (OFF) setiap kali aplikasi dibuka** — harus diaktifkan ulang.
+### 🔫 Senjata (aktif setelah masuk match)
+Mengubah data senjata. Efektif pada senjata yang datanya cocok — tidak selalu merata ke semua senjata.
 
-## Isi Repository
+| Fitur | Penjelasan |
+|---|---|
+| **No Recoil** | Menghilangkan **sentakan senjata** saat menembak, peluru tetap lurus. |
+| **No Spread** | Menghilangkan **penyebaran peluru** — akurasi 100%, peluru tepat ke titik bidik. |
+| **Infinite Ammo** | **Peluru & magasin tak terbatas**, nyaris tak perlu reload. |
+| **Fast Reload** | **Reload kilat**, nyaris instan. |
+| **Auto Fire** | Membuat **semua senjata jadi otomatis** — sniper bolt-action & shotgun pump bisa tembak beruntun tanpa jeda manual. |
+| **Fire Rate** | Menaikkan **laju tembak** (menembak lebih cepat). |
 
-- `AndroidManifest.xml`, `apktool.yml`, `smali/`, `smali_classes2/`, `res/`,
-  `lib/`, `assets/` — source hasil decode Apktool.
-- `assets/norm/` & `assets/patch/` — aset JSON lokal (XOR 0x5A) yang dibaca
-  patcher Java sebelum ditulis ke cache aplikasi.
-- `keystore/` — dokumentasi penandatanganan (tanpa file/kredensial keystore).
-- `releases/Pb-Rich-Native-v0.1.apk` — APK rilis, ditandatangani v1+v2+v3.
-- `docs/` — catatan build & validasi.
+### 💨 Efek (aktif setelah masuk match)
+Mengubah efek visual lokal — relatif andal karena tidak divalidasi server.
 
-## Build & Sign
+| Fitur | Penjelasan |
+|---|---|
+| **Anti Smoke** | Menghilangkan/mengurangi **efek asap** (granat asap, asap tembakan). Musuh tak bisa sembunyi di asap. |
+| **Anti Flash** | Mengurangi efek **flashbang** yang membutakan layar. |
+| **No Switch Delay** | Menghilangkan **jeda saat ganti senjata** — pindah senjata jadi instan. |
 
-```sh
-# Build dari source
-apktool b . -o app-unsigned.apk --frame-path framework
+---
 
-# Align
-zipalign -f -p 4 app-unsigned.apk app-aligned.apk
+## 📲 Cara Pakai
 
-# Sign (wajib v1+v2+v3) — keystore & password lokal, tidak di repo
-apksigner sign --ks <keystore-lokal> --ks-key-alias <alias> \
-  --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
-  --out app.apk app-aligned.apk
+1. **Uninstall** dulu versi PB Mobile lama (signature berbeda, tidak bisa update tanpa uninstall).
+2. **Install** `releases/Pb-Rich-Native-v0.1.apk`.
+3. Buka aplikasi. Jika muncul permintaan izin **"Tampil di atas aplikasi lain"**,
+   **aktifkan** untuk aplikasi ini, lalu buka aplikasi lagi.
+4. Akan muncul **tombol mengambang** di layar — ketuk untuk membuka menu cheat.
+5. **Aktifkan (ON)** fitur yang diinginkan lewat toggle.
 
-# Verifikasi
-apksigner verify --verbose app.apk
-```
+### Catatan penting
+- **Semua fitur OFF setiap kali aplikasi dibuka** — harus diaktifkan ulang tiap main (ini sengaja, supaya tidak ada cheat yang "nyangkut aktif").
+- Wallhack, Chams, Aimbot **langsung terasa** saat di-toggle.
+- Fitur senjata & efek **aktifkan sebelum masuk match** supaya ter-patch saat game memuat data.
+- Fitur senjata tidak selalu berfungsi di **semua** senjata (tergantung struktur data senjata).
 
-Lihat `keystore/README.md` untuk detail penandatanganan.
+---
 
-## Instalasi
+## 📥 Download
 
-1. Uninstall versi lama (signature berbeda tidak bisa update tanpa uninstall).
-2. Install `releases/Pb-Rich-Native-v0.1.apk`.
-3. Buka aplikasi. Jika diminta izin **"Tampil di atas aplikasi lain"**,
-   aktifkan untuk aplikasi ini, lalu buka lagi.
-4. Ketuk tombol mengambang untuk membuka menu; aktifkan fitur yang diinginkan.
+APK rilis: [`releases/Pb-Rich-Native-v0.1.apk`](releases/Pb-Rich-Native-v0.1.apk)
+
+Ditandatangani dengan APK Signature Scheme **v1 + v2 + v3** (kompatibel Android modern).
